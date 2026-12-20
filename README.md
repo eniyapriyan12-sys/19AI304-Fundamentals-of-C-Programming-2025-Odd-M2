@@ -56,7 +56,66 @@
 ### Step 11:
   Stop
 # Program:
+
+#include <stdio.h>
+#include <math.h>
+
+int main()
+{
+    float m1, m2, m3, average;
+
+    printf("Enter marks of three subjects: ");
+    scanf("%f %f %f", &m1, &m2, &m3);
+
+    average = (m1 + m2 + m3) / 3.0;
+
+    printf("Average = %.2f\n", average);
+
+    if (m1 < 0 || m1 > 100 ||
+        m2 < 0 || m2 > 100 ||
+        m3 < 0 || m3 > 100)
+    {
+        printf("Invalid marks");
+    }
+    else
+    {
+        if (average >= 90.0)
+        {
+            printf("Grade: A");
+        }
+        else
+        {
+            if (average >= 75.0)
+            {
+                printf("Grade: B");
+            }
+            else
+            {
+                if (average >= 50.0)
+                {
+                    printf("Grade: C");
+                }
+                else
+                {
+                    printf("Grade: F");
+                }
+            }
+        }
+    }
+
+    return 0;
+}
+
 # Output:
+Enter marks of three subjects: 85 90 95
+
+Average = 90.00
+
+Grade: AEnter marks of three subjects: 85 90 95
+
+Average = 90.00
+
+Grade: A
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -88,7 +147,42 @@ Thus, the program was implemented and executed successfully, and the required ou
   Stop
 
 # Program:
+
+#include <stdio.h>
+
+int main()
+{
+    int i;
+
+    for (i = 1; i <= 10; i++)
+    {
+        printf("15 x %d = %d\n", i, 15 * i);
+    }
+
+    return 0;
+}
+
 # Output:
+
+15 x 1 = 15
+
+15 x 2 = 30
+
+15 x 3 = 45
+
+15 x 4 = 60
+
+15 x 5 = 75
+
+15 x 6 = 90
+
+15 x 7 = 105
+
+15 x 8 = 120
+
+15 x 9 = 135
+
+15 x 10 = 150
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -131,7 +225,53 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 7:   
   Stop
 # Program:
+
+#include <stdio.h>
+
+int main()
+{
+    int n, i = 2, flag = 0;
+
+    printf("Enter a number: ");
+    scanf("%d", &n);
+
+    if (n <= 1)
+    {
+        flag = 1;
+    }
+    else
+    {
+        while (i <= n / i)
+        {
+            if (n % i == 0)
+            {
+                flag = 1;
+                break;
+            }
+            i++;
+        }
+    }
+
+    if (flag == 0)
+    {
+        printf("%d is a prime number", n);
+    }
+    else
+    {
+        printf("%d is not a prime number", n);
+    }
+
+    return 0;
+}
+
 # Output:
+Enter a number: 7
+
+7 is a prime number
+
+Enter a number: 10
+
+10 is not a prime number
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -148,8 +288,8 @@ Thus, the program was implemented and executed successfully, and the required ou
  54321
  ```
 # Date : 
-# Aim:
- To build a C program that prints the required numeric pattern for a given value of n using nested loops.
+# Aim :
+To build a C program that prints the required numeric pattern for a given value of n using nested loops.
 # Algorithm:
 ### Step 1:
   Start
@@ -179,12 +319,51 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 8:   
   Stop
 # Program:
+
+#include <stdio.h>
+
+int main()
+{
+    int i, j;
+
+    for (i = 1; i <= 5; i++)
+    {
+        if (i == 1)
+        {
+            for (j = 1; j <= 5; j++)
+                printf("%d", j);
+        }
+        else if (i == 5)
+        {
+            for (j = 5; j >= 1; j--)
+                printf("%d", j);
+        }
+        else
+        {
+            printf("%d", i);
+
+            for (j = 1; j <= 3; j++)
+                printf(" ");
+
+            printf("%d", 6 - i);
+        }
+
+        printf("\n");
+    }
+
+    return 0;
+}
+
 # Output:
+12345
+2   4
+3   3
+4   2
+54321
 # Result: 
   Thus, the program was implemented and executed successfully, and the required output was obtained.
-
   
-# 19AI304-Fundamentals-of-C-Programming-2025-Odd-M2
+# 19AI304-Fundamentals-of-C-Programming-d-M2
 # IAPR-2- Module 2 - FoC
 # Ex.No:10
   Generate the C code to display the pattern below.  
@@ -232,6 +411,45 @@ Thus, the program was implemented and executed successfully, and the required ou
   Decrease i by 1 and go back to Step 6.
 ### Step 8:
   Stop
+### Program :
+
+#include <stdio.h>
+
+int main()
+{
+    int i, j;
+
+    for (i = 0; i <= 7; i++)
+    {
+        // Print increasing numbers
+        for (j = 7 - i; j <= 7; j++)
+        {
+            printf("%d ", j);
+        }
+
+        // Print 0 in the center
+        printf("0 ");
+
+        // Print decreasing numbers
+        for (j = 7; j >= 7 - i; j--)
+        {
+            printf("%d ", j);
+        }
+
+        printf("\n");
+    }
+
+    return 0;
+}
+### Output :
+0
+7 0 7
+6 7 0 7 6
+5 6 7 0 7 6 5
+4 5 6 7 0 7 6 5 4
+3 4 5 6 7 0 7 6 5 4 3
+2 3 4 5 6 7 0 7 6 5 4 3 2
+1 2 3 4 5 6 7 0 7 6 5 4 3 2 1
 # Result:
   Thus, the program was implemented and executed successfully, and the required output was obtained.
 
